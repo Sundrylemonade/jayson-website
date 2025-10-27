@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BizLume | About</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { color: #fff; overflow-x: hidden; background:#0f0c29; position:relative; }
+
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      padding: 20px 10%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.8rem;
+      background: linear-gradient(45deg, #00fff7, #7f00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow:0 0 10px rgba(0,255,247,0.5);
+    }
+    nav a { margin-left: 30px; font-weight: 500; color: #fff; text-decoration: none; position: relative; }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0%; height: 3px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #00fff7, #7f00ff);
+      transition: width 0.3s ease;
+    }
+    nav a:hover::after, nav a.active::after { width: 100%; }
+
+    /* ---------- Hero ---------- */
+    #about-hero {
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding-top: 100px;
+      position: relative;
+      z-index:1;
+    }
+    #about-hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #00fff7, #7f00ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow:0 0 20px rgba(0,255,247,0.6);
+      animation: floatText 6s ease-in-out infinite;
+    }
+    #about-hero p {
+      font-size: 1.2rem;
+      max-width: 650px;
+      margin-top: 25px;
+      color: #ccc;
+      line-height: 1.6;
+      text-shadow:0 0 5px rgba(255,255,255,0.1);
+    }
+
+    @keyframes floatText {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* ---------- About Sections ---------- */
+    .about-section {
+      margin: 60px 10%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      position: relative;
+      z-index:1;
+    }
+    .about-card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 25px;
+      width: 280px;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .about-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .about-card h3 { margin-bottom: 15px; font-size: 1.4rem; background: linear-gradient(90deg, #00fff7, #7f00ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .about-card p { font-size: 1rem; color: #eee; }
+
+    /* ---------- Cursor Particles ---------- */
+    #cursor-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .cursor-particle {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: float 3s infinite alternate;
+      background: #00fff7;
+      box-shadow:0 0 10px #00fff7;
+    }
+    @keyframes float {
+      0% { transform: translate(0,0); opacity:0.6; }
+      100% { transform: translate(20px,-20px); opacity:0.3; }
+    }
+
+    /* ---------- Floating 3D Shapes ---------- */
+    .shape {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: rgba(0, 255, 247, 0.2);
+      border: 1px solid #00fff7;
+      border-radius: 10px;
+      backdrop-filter: blur(8px);
+      animation: floatShape linear infinite;
+      box-shadow: 0 0 20px rgba(0, 255, 247, 0.4);
+      z-index:0;
+    }
+    @keyframes floatShape {
+      0% { transform: translate3d(0,0,0) rotateX(0deg) rotateY(0deg); }
+      25% { transform: translate3d(50px, -30px, 50px) rotateX(45deg) rotateY(30deg); }
+      50% { transform: translate3d(-40px, 40px, -50px) rotateX(90deg) rotateY(60deg); }
+      75% { transform: translate3d(30px, -50px, 30px) rotateX(135deg) rotateY(90deg); }
+      100% { transform: translate3d(0,0,0) rotateX(180deg) rotateY(180deg); }
+    }
+
+    footer {
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      text-align: center;
+      padding: 40px 10%;
+      font-size: 0.9rem;
+      position: relative;
+      z-index:1;
+    }
+
+    @media (max-width: 768px){
+      #about-hero h1 { font-size: 2.5rem; }
+      #about-hero p { font-size: 1.1rem; }
+      .about-section { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">BizLume</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="services.html">Services</a>
+      <a href="testimonials.html">Testimonials</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Background Shapes -->
+  <div id="shapes-container"></div>
+
+  <!-- Cursor Particles -->
+  <div id="cursor-particles"></div>
+
+  <section id="about-hero">
+    <h1>About BizLume</h1>
+    <p>We combine creativity and technology to deliver solutions that empower businesses worldwide. Our mission is to help your brand shine in the modern digital era.</p>
+  </section>
+
+  <section class="about-section">
+    <div class="about-card">
+      <h3>Our Story</h3>
+      <p>Founded in 2020, BizBoost has helped startups and enterprises transform their ideas into successful digital experiences.</p>
+    </div>
+    <div class="about-card">
+      <h3>Our Team</h3>
+      <p>A group of talented designers, developers, and strategists who love solving problems creatively and efficiently.</p>
+    </div>
+    <div class="about-card">
+      <h3>Our Values</h3>
+      <p>Innovation, transparency, and dedication guide every project we take on, ensuring measurable results for our clients.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <span>BizLume</span> Marketing. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Cursor particles
+    const cursorContainer = document.getElementById('cursor-particles');
+    let particles = [];
+    document.addEventListener('mousemove', (e) => {
+      if(particles.length>50) return;
+      const particle = document.createElement('div');
+      particle.classList.add('cursor-particle');
+      particle.style.left = e.clientX + 'px';
+      particle.style.top = e.clientY + 'px';
+      cursorContainer.appendChild(particle);
+      particles.push(particle);
+      setTimeout(()=>{
+        cursorContainer.removeChild(particle);
+        particles.shift();
+      },900);
+    });
+
+    // Floating 3D shapes
+    const shapesContainer = document.getElementById('shapes-container');
+    const shapeCount = 15;
+    for(let i=0;i<shapeCount;i++){
+      const shape = document.createElement('div');
+      shape.classList.add('shape');
+      shape.style.left = Math.random()*100 + 'vw';
+      shape.style.top = Math.random()*100 + 'vh';
+      shape.style.width = 30 + Math.random()*70 + 'px';
+      shape.style.height = 30 + Math.random()*70 + 'px';
+      shape.style.animationDuration = 20 + Math.random()*20 + 's';
+      shapesContainer.appendChild(shape);
+    }
+  </script>
+</body>
+</html>
